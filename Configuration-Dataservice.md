@@ -15,6 +15,7 @@ The behavior of the Configuration Dataservice is dependent upon the Resource str
     1. [Administrative Access & Group](#administrative-access--group)
 1. [App API](#app-api)
 1. [Internal & Bootstrapping Use](#internal--bootstrapping-use)
+1. [On Disk Location](#on-disk-location)
 1. [Plugin Definition](#plugin-definition)
 1. [Aggregation Policies](#aggregation-policies)
 1. [Relevant Source Code](#relevant-source-code)
@@ -206,6 +207,19 @@ Within each _internal folder, the following folders may exist:
 The JSON contents within these directories will be provided as Objects to dataservices via the dataservice context Object.
 
 **NOTE** Internal mode is just for storing JSON, so the binary resource type does not apply here.
+
+# On Disk Location
+The location of the resources that the configuration dataservice are relative to the **scope** folders as defined in [the server's configuration, such as zluxserver.json](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration)
+For each scope folder, the configuration dataservice's resources are **currently** placed within files and folders under the path pattern:
+`<scope folder>/ZLUX/pluginStorage/<plugin id>/<plugin resource>/<element>` where there can be multiple plugin resource folders that correspond to the subresources.
+So, in this model, resources are folders and elements are files.
+
+**Note: This is subject to change, as it is only by convenience that the resources and elements are currently in files and folders. The configuration service could have the same API functionality via a database or other storage medium**
+
+## On Disk Location Example
+For the instanceDir location of ~/.zowe/workspace/app-server/users, and following the [PUT example](#put), the element "tabs" from the resource sessions/default in the user scope with username Tom will end up in:
+
+`~/.zowe/workspace/app-server/users/Tom/ZLUX/pluginStorage/org.openmainframe.zowe.codeeditor/sessions/default/tabs`
 
 # Plugin Definition
 
