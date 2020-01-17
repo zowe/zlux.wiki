@@ -77,7 +77,7 @@ OR depending on the desktop language (for example: Russian):
 
 `DATE TIME:TIME:TIME.TIME <ZWED:> username INFO (org.zowe.app.name,:) Z0001 - Приложение создано.`
 
-This has two main benefits: one being easier technical support by allowing for quicker questions and assistance when known error IDs are being discussed, and an easy interface for internationalization. 
+**Note**: This requires message asset files that hold values for the message substitutions (see section below). Substitution has two main benefits: one being easier technical support by allowing for quicker questions and assistance when known error IDs are being discussed, and an easy interface for logging with internationalization. 
 
 ## Logger Messages Storage
 
