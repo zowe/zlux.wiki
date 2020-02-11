@@ -14,7 +14,7 @@ Response example:
     "zss": { 
       "authenticated": true,
       "plugins": {
-        "com.rs.auth.zssAuth": {
+        "org.zowe.zlux.auth.zss": {
           "authenticated": true,
           "username":"foo"
         }
@@ -23,7 +23,7 @@ Response example:
     "zosmf": {
       "authenticated": false,
       "plugins": {
-        "com.rs.auth.zosmfAuth": {
+        "org.zowe.zlux.auth.zosmf": {
           "authenticated": false
         }
       }
@@ -62,7 +62,7 @@ Response example:
     "zss": {
       "success": true,
       "plugins": {
-        "com.rs.auth.zssAuth": {
+        "org.zowe.zlux.auth.zss": {
           "success": true
         }
       }
@@ -70,7 +70,7 @@ Response example:
     "zosmf": {
       "success": true,
       "plugins": {
-        "com.rs.auth.zosmfAuth": {
+        "org.zowe.zlux.auth.zosmf": {
           "success": true
         }
       }
@@ -94,7 +94,7 @@ The response received by the browser when calling any service, when the user is 
 ```json
 {
   "category": "zss",
-  "pluginID": "com.rs.auth.zssAuth",
+  "pluginID": "org.zowe.zlux.auth.zss",
   "result": {
     "authenticated": false,
     "authorized": false
@@ -111,7 +111,7 @@ The client is supposed to address this by showing the user a login form which wi
 ```json
 {
   "category": "zss",
-  "pluginID": "com.rs.auth.zssAuth",
+  "pluginID": "org.zowe.zlux.auth.zss",
   "result": {
     "authenticated": true,
     "authorized": false
