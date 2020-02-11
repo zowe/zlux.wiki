@@ -59,7 +59,7 @@ Everything is ready to start embedding, you just need to know the pluginId that 
 
 # How to interact with embedded plugin
 
-If the main component of embedded plugin declares [Input and Output properties](https://angular.io/guide/template-syntax#inputs-outputs) then you can interact with it. [ApplicationManager](https://github.com/gizafoundation/zlux-platform/blob/a4360d200c08c25fb7e6c8eb5c62a2f4f9c5f71e/interface/src/mvd-hosting.d.ts) provides methods to set Input properties and get Output properties of the embedded plugin. Suppose, that the embedded plugin declares Input and Output properties like this:
+If the main component of embedded plugin declares [Input and Output properties](https://angular.io/guide/template-syntax#inputs-outputs) then you can interact with it. [ApplicationManager](https://github.com/zowe/zlux-platform/blob/a4360d200c08c25fb7e6c8eb5c62a2f4f9c5f71e/interface/src/mvd-hosting.d.ts) provides methods to set Input properties and get Output properties of the embedded plugin. Suppose, that the embedded plugin declares Input and Output properties like this:
 
 `plugin.component.ts`
 
