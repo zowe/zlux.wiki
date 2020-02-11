@@ -1,15 +1,15 @@
 # Configuration File
-The ZLUX App Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
+The Zowe's App Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
 
-For convenience, the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the ZLUX App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [lib/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/lib/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
+For convenience, the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [lib/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/lib/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
 
-An example JSON file can be found within the [zlux-app-server](https://github.com/zowe/zlux-app-server), at [config/zluxserver.json](https://github.com/zowe/zlux-app-server/blob/master/config/zluxserver.json).
+An example JSON file can be found within the [zlux-app-server](https://github.com/zowe/zlux-app-server), at [defaults/server.json](https://github.com/zowe/zlux-app-server/blob/master/defaults/serverConfig/server.json).
 
 **NOTE: All examples within are based off of the *zlux-app-server* repository.**
 
 ## Network configuration
 **Attributes listed here are to be defined within the server's JSON configuration file**
-The ZLUX server can be accessed over HTTP and/or HTTPS, provided it has been configured for either. 
+The App Server can be accessed over HTTP and/or HTTPS, provided it has been configured for either. 
 
 ### HTTP
 To configure the server for HTTP, define an attribute *http* within the top-level *node* attribute. Then, define the following within *http*:
@@ -37,8 +37,8 @@ In our example configuration, you can see we've specified both HTTP and HTTPS:
       "ipAddresses": ["0.0.0.0"],
       "port": 8544,
       //pfx (string), keys, certificates, certificateAuthorities, and certificateRevocationLists are all valid here.
-      "keys": ["../deploy/product/ZLUX/serverConfig/server.key"],
-      "certificates": ["../deploy/product/ZLUX/serverConfig/server.cert"]
+      "keys": ["../defaults/serverConfig/server.key"],
+      "certificates": ["../defaults/serverConfig/server.cert"]
     },
     "http": {
       "ipAddresses": ["0.0.0.0"],
@@ -46,28 +46,43 @@ In our example configuration, you can see we've specified both HTTP and HTTPS:
     }
   }
 ```
-## Deploy configuration
-When running, the zLUX App server will access the server's settings and read/modify the contents of its resource storage.
-All of this data is stored within the Deploy folder hierarchy, which is spread out into a few scopes:
+
+## Configuration Directories
+When running, the App Server will access the server's settings and read/modify the contents of its resource storage.
+All of this data is stored within a heirarchy of a few folders, which is correspond to scopes:
 - Product: The contents of this folder are not meant to be modified, but used as defaults for a product.
-- Site: The contents of this folder are intended to be shared across multiple zLUX App server instances, perhaps on a network drive.
-- Instance: This folder represents the broadest scope of data within the given zLUX App server instance.
+- Site: The contents of this folder are intended to be shared across multiple App Server instances, perhaps on a network drive.
+- Instance: This folder represents the broadest scope of data within the given App Server instance.
 - Group: Multiple users can be associated into one group, so that settings are shared among them.
 - User: When authenticated, users have their own settings and storage for the Apps that they use.
 
 These directories dictate where the [Configuration Dataservice](https://github.com/zowe/zlux/wiki/Configuration-Dataservice) will store content.
 
-### Deploy example
+### Directories example
 ```
-// All paths relative to zlux-app-server/js or zlux-app-server/bin
+// All paths relative to zlux-app-server/lib
 // In real installations, these values will be configured during the install.
-  "productDir":"../deploy/product",
-  "siteDir":"../deploy/site",
-  "instanceDir":"../deploy/instance",
-  "groupsDir":"../deploy/instance/groups",
-  "usersDir":"../deploy/instance/users"
+  "productDir":"../defaults",
+  "siteDir":"/home/myuser/.zowe/workspace/app-server/site",
+  "instanceDir":"/home/myuser/.zowe/workspace/app-server",
+  "groupsDir":"/home/myuser/.zowe/workspace/app-server/groups",
+  "usersDir":"/home/myuser/.zowe/workspace/app-server/users",
 
 ```
+
+### Old defaults
+Prior to Zowe release 1.8.0, the location of the configuration directories were initialized to be within the `zlux-app-server` folder unless otherwise customized.
+1.8.0 has backwards compatibility for the existence of these directories, but they can and should be migrated to take advantage of future enhancements.
+
+| Folder | New Location | Old Location | Note
+|--------|--------------|--------------|-----
+| productDir | zlux-app-server/defaults | zlux-app-server/deploy/product | Official installs place zlux-app-server within <ROOT_DIR>/components/app-server/share
+| siteDir | <INSTANCE_DIR>/workspace/app-server/site | zlux-app-server/deploy/site | INSTANCE_DIR is ~/.zowe if not otherwise defined. Site is placed within instance due to lack of SITE_DIR as of 1.8
+| instanceDir | <INSTANCE_DIR>/workspace/app-server | zlux-app-server/deploy/instance |
+| groupsDir | <INSTANCE_DIR>/workspace/app-server/groups | zlux-app-server/deploy/instance/groups |
+| usersDir | <INSTANCE_DIR>/workspace/app-server/users | zlux-app-server/deploy/instance/users |
+| pluginsDir | <INSTANCE_DIR>/workspace/app-server/plugins | zlux-app-server/deploy/instance/ZLUX/plugins | Defaults located at zlux-app-server/defaults/plugins, previously at zlux-app-server/plugins
+
 
 ## App configuration
 This section does not cover any dynamic runtime inclusion of Apps, but rather Apps defined in advance.
@@ -75,23 +90,23 @@ In the configuration file, a directory can be specified which contains JSON file
 
 To include Apps, be sure to define the location of the Plugins directory in the configuration file, via the top-level attribute *pluginsDir*
 
-**NOTE: In this example, the directory for these JSON files is [/plugins](https://github.com/zowe/zlux-app-server/tree/master/plugins). Yet, in order to separate configuration files from runtime files, the *zlux-app-server* repository copies the contents of this folder into /deploy/instance/ZLUX/plugins. So, the example configuration file uses the latter directory.**
+**NOTE: In this example, the directory for these JSON files is [/defaults/plugins](https://github.com/zowe/zlux-app-server/tree/master/defaults/plugins). Yet, in order to separate configuration files from runtime files, the App Server will initialize by copying the contents of this folder into the defined instance directory, of which the default is ~/.zowe/workspace/app-server. So, the example configuration file uses the latter directory.**
 
 ### Plugins directory example
 ```
-// All paths relative to zlux-app-server/js or zlux-app-server/bin
+// All paths relative to zlux-app-server/lib
 // In real installations, these values will be configured during the install.
 //...
-  "pluginsDir":"../deploy/instance/ZLUX/plugins",
+  "pluginsDir":"../defaults/plugins",
 ```
 
 ## Logging configuration
 [See logger documentation](https://github.com/zowe/zlux/wiki/Logging#server-startup-logging-configuration)
 
 ## ZSS Configuration
-When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX App server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **agent**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
+When running ZSS, it will require a JSON configuration file similar or the same as the one used for the App Server. The attributes that are needed for ZSS, at minimum, are: *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **agent**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
 
-The attributes that control ZSS exclusively are within the **agent** object. **agent.http.port** for example is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535. Similarly, if given **agent.http.ipAddresses** will be used to determine which IP addresses the server should bind to. At this time, only the first value of that array is used, and it may either be a hostname or an ipv4 address.
+The attributes that control ZSS exclusively are within the **agent** object. **agent.http.port** for example is the TCP port which ZSS will listen on to be contacted by the App Server. Define this in the configuration file as a value between 1024-65535. Similarly, if given **agent.http.ipAddresses** will be used to determine which IP addresses the server should bind to. At this time, only the first value of that array is used, and it may either be a hostname or an ipv4 address.
 
 Example of the agent body:
 ```json
@@ -110,8 +125,8 @@ To configure the agent for HTTP, define an attribute *http* within the top-level
 - *port*: An integer parameter for the TCP port that the server will listen on. Can be 80 or a value between 1024-65535.
 - *attls*: Tells the App server whether or not the agent is using attls, which requires a separate configuration detailed here: https://zowe.github.io/docs-site/latest/user-guide/mvd-configuration.html#defining-the-at-tls-rule
 
-### Connecting ZLUX App server to ZSS
+### Connecting App Server to ZSS
 
-When running the ZLUX App server, simply specify a few flags to declare which ZSS instance ZLUX will proxy ZSS requests to:
+When running the App Server, simply specify a few flags to declare which ZSS instance the App Server will proxy ZSS requests to:
 - *-h*: Declares the host where ZSS can be found. Use as "-h \<hostname\>" 
 - *-P*: Declares the port at which ZSS is listening. Use as "-P \<port\>"
