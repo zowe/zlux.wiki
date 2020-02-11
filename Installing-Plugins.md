@@ -1,9 +1,18 @@
 Plugins can be added or removed from the Zowe App Server, as well as upgraded. There are two ways to do these actions: By REST API or by filesystem. The instructions below assume you have administrative permissions either to access the correct REST APIs or to have the necessary permissions to update server directories & files.
 
-**NOTE: Plugins must be [pre-built](https://github.com/zowe/zlux/wiki/Building-Plugins), and follow the [directory structure](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure), and have all dependencies met to be successfully installed. Read the server log in `zlux-app-server/log/nodeServer.log` if a plugin does not show in the Zowe desktop, but has been installed successfully.**
+**NOTE: Plugins must be [pre-built](https://github.com/zowe/zlux/wiki/Building-Plugins), and follow the [directory structure](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure), and have all dependencies met to be successfully installed. Read the server log in `<INSTANCE_DIR>/log/install-app.log`, (ex `~/.zowe/log/install-app.log`) if a plugin does not show in the Zowe desktop, but has been installed successfully.**
 
 # By filesystem
-The App server uses directories of JSON files, described [in the wiki](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration). One of which is the `/plugins` folder, defaulting to `zlux-app-server/deploy/instance/ZLUX/plugins` which includes JSON files describing where to find a plugin. Adding or removing JSONs from this folder will add or remove plugins upon server restart (or you can use REST APIs & cluster mode to add or remove plugins without restarting).
+The App server uses directories of JSON files, described [in the wiki](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration). Defaults are located in the folder `zlux-app-server/defaults/plugins`, but the server reads the list of plugins instead from the instance directory, at `<INSTANCE_DIR>/workspace/app-server/plugins` (ex `~/.zowe/workspace/app-server/plugins` which includes JSON files describing where to find a plugin. Adding or removing JSONs from this folder will add or remove plugins upon server restart (or you can use REST APIs & cluster mode to add or remove plugins without restarting).
+
+## Old plugins folder
+Prior to Zowe release 1.8.0, the location of the default and instance plugins directory were located within `zlux-app-server` folder unless otherwise customized.
+1.8.0 has backwards compatibility for the existence of these directories, but they can and should be migrated to take advantage of future enhancements.
+
+| Folder | New Location | Old Location | Note
+|--------|--------------|--------------|-----
+| Default plugins | zlux-app-server/defaults/plugins | zlux-app-server/plugins | 
+| Instance plugins | <INSTANCE_DIR>/workspace/app-server/plugins | zlux-app-server/instance/ZLUX/plugins | INSTANCE_DIR is ~/.zowe if not otherwise defined
 
 ## Adding/Installing
 To add/install a plugin, run the script `zlux-app-server/bin/install-app.sh` providing the location to a plugin folder.
@@ -20,7 +29,7 @@ This will generate a JSON file that states the plugin's ID and its location on d
 ```
 
 ## Removing
-To remove a plugin, locate the server's plugin directory (default `zlux-app-server/deploy/instance/ZLUX/plugins`) and remove the locator JSON that is associated with that plugin. Remove the plugin's content by deleting it from the file system if applicable. 
+To remove a plugin, locate the server's instance plugin directory `<INSTANCE_DIR>/workspace/app-server/plugins (ex `~/.zowe/workspace/app-server/plugins`) and remove the locator JSON that is associated with that plugin. Remove the plugin's content by deleting it from the file system if applicable. 
 
 ## Upgrading
 Currently, only one version of a plugin can exist per server. So, to upgrade, you either upgrade the plugin within its pre-existing directory by rebuilding it (with more up to date code), or you alter the locator JSON of that app to point to the content of the upgraded version.
