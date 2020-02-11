@@ -1,8 +1,8 @@
-Dataservices are a dynamic component of the backend of a ZLUX App. These are optional, as the App server may only serve static content for a particular App. However, when included in an App, a dataservice defines a URL space for which the server will execute the extensible code from the App. Primarily, dataservices are intended to be used to create REST APIs and Websocket channels.
+Dataservices are a dynamic component of the backend of a Zowe App. These are optional, as the App server may only serve static content for a particular App. However, when included in an App, a dataservice defines a URL space for which the server will execute the extensible code from the App. Primarily, dataservices are intended to be used to create REST APIs and Websocket channels.
 
 ## Defining a Dataservice
 Let's find out more about Dataservices by observing a simple App: [sample-angular-app](https://github.com/zowe/sample-angular-app)
-Within this repository, you'll find a file in the top directory, **pluginDefinition.json**. Each ZLUX App requires this file, as it defines how the server will register and use the backend of an App, called a Plugin in the terminology of the App server.
+Within this repository, you'll find a file in the top directory, **pluginDefinition.json**. Each App requires this file, as it defines how the server will register and use the backend of an App, called a Plugin in the terminology of the App server.
 
 Within this JSON, there's a top level attribute, **dataServices**.
 ```
