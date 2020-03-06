@@ -1,8 +1,10 @@
-The App framework's logger allows for messages to have IDs which can be used to find the right version of a message for foreign languages or just as a way to quickly find documentation for a message. It is detailed here: https://github.com/zowe/zlux/wiki/Logging#logger-message-substitution-using-ids
+The App framework's logger allows for messages to have IDs which can be used to find the right version of a message for foreign languages or just as a way to quickly find documentation for a message. It is detailed here: 
+https://github.com/zowe/zlux/wiki/Logging#logger-message-substitution-using-ids
 
 The IDs are per-logger, where loggers for plugins are automatically made and given to the plugin code at runtime. During that time, the messages that map to each ID is found in a JSON file relative to the plugin & part of the plugin. All router dataservices share a file, and the web code has another file.
 
-Logs always include the name of the plugin, but it is good practice to make the IDs be unique relative to other software. For example, all of Zowe's own code has IDs starting with ZWE. These are documented here: https://github.com/zowe/zlc/blob/master/process/messageManagement.md
+Logs always include the name of the plugin, but it is good practice to make the IDs be unique relative to other software. For example, all of Zowe's own code has IDs starting with ZWE. These are documented here: 
+https://github.com/zowe/zlc/blob/master/process/messageManagement.md
 
 # How to add new IDs to app framework code
 All code in the app server or app framework should start with ZWED, have 4 numbers, and a letter at the end signifying the level of message. Therefore the format is ZWEDnnnnL where the n is number, and the L is level. Levels such as I for info, W for warning, and E for error are expected.
@@ -28,11 +30,14 @@ Router (javascript) dataservices can have their message files at
 
 `PLUGIN/lib/assets/i18n/log/messages_LANG.json`
 
-Such as: https://github.com/zowe/zlux-server-framework/blob/master/plugins/config/lib/assets/i18n/log/messages_en.json
+Such as: 
+https://github.com/zowe/zlux-server-framework/blob/master/plugins/config/lib/assets/i18n/log/messages_en.json
 
 ## Adding messages to the app server
 The app server is not a plugin, and therefore has its logs in a specific place.
-The message file is here: https://github.com/zowe/zlux-server-framework/blob/master/lib/assets/i18n/log/messages_en.json
+The message file is here: 
+
+https://github.com/zowe/zlux-server-framework/blob/master/lib/assets/i18n/log/messages_en.json
 
 ## Adding messages to the app manager
 The app manager also has parts that are not plugins, such as the dispatcher code found in zlux-platform, or the bootstrap code. For these, we use the bootstrap plugin's web JSON files, such as the English one at
