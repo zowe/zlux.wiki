@@ -1,9 +1,11 @@
-The App framework's logger allows for messages to have IDs which can be used to find the right version of a message for foreign languages or just as a way to quickly find documentation for a message. It is detailed here: 
+The App framework's logger allows for messages to have IDs which can be used to find the right version of a message for foreign languages or just as a way to quickly find documentation for a message. It is detailed here:
+ 
 https://github.com/zowe/zlux/wiki/Logging#logger-message-substitution-using-ids
 
 The IDs are per-logger, where loggers for plugins are automatically made and given to the plugin code at runtime. During that time, the messages that map to each ID is found in a JSON file relative to the plugin & part of the plugin. All router dataservices share a file, and the web code has another file.
 
 Logs always include the name of the plugin, but it is good practice to make the IDs be unique relative to other software. For example, all of Zowe's own code has IDs starting with ZWE. These are documented here: 
+
 https://github.com/zowe/zlc/blob/master/process/messageManagement.md
 
 # How to add new IDs to app framework code
