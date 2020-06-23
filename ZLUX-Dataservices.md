@@ -87,6 +87,7 @@ Every Router-based dataservice is provided with a Context object on creation tha
     - **startUp**: TODO
 
 ### ZSS-based Dataservices
+An example of a ZSS dataservice is here: https://github.com/jordanfilteau1995/hello-world-data-service
 #### HTTP/REST ZSS Dataservices
 #### Websocket ZSS Dataservices
 TODO
