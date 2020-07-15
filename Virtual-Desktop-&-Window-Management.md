@@ -152,7 +152,7 @@ An App can request actions to be performed on the Window via the following:
   * Registers a handler which will be called when the Window and App instance are closed.
 
 
-**Example: What if I wanted to use the Window Actions to start my App in maximized mode upon start-up?**
+**Example: What if I wanted to use the Window Actions to begin my App in maximized mode upon start-up?**
 
 **Angular**
 
@@ -182,3 +182,5 @@ if (this.windowActions) {
 `<script type="text/javascript" src="../../../org.zowe.zlux.bootstrap/web/iframe-adapter.js"></script>`
 
 2. Then to use Window Actions would be as simple as `await windowActions.minimize();`
+
+NOTE: The Iframe adapter is not yet feature-complete. If you are attempting to use an event supported by Angular or React, but not yet supported in Iframes, try to use the `window.parent.ZoweZLUX` object instead.
