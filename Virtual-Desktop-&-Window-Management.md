@@ -150,4 +150,35 @@ An App can request actions to be performed on the Window via the following:
 
 * registerCloseHandler(handler: () => Promise<void>): void
   * Registers a handler which will be called when the Window and App instance are closed.
-  
+
+
+**Example: What if I wanted to use the Window Actions to start my App in maximized mode upon start-up?**
+
+**Angular**
+
+1. Import `Angular2InjectionTokens `from `'pluginlib/inject-resources'`
+2. Within the constructor of your App, in the arguments, do
+`@Optional() @Inject(Angular2InjectionTokens.WINDOW_ACTIONS) private windowActions: Angular2PluginWindowActions`
+3. Then inside the constructor, check that window actions exist and then execute the action
+if (this.windowActions) {
+   this.windowActions.maximize();
+}
+4. Depending on your App layout, certain UI elements may not have loaded so to wait for them to load, one may want to use something like Angular's NgOnInit directive.
+
+**React**
+
+1. Similar to how we do things in Angular, except the Window Actions (& other Zowe resources) are located in the `resources` object. So if we were using a React.Component, we could have a constructor with
+`constructor(props){
+    super(props);
+    ...   
+}`
+
+2. Then accessing Window Actions would be as simple as `this.props.resources.windowActions`
+
+**IFrames**
+
+1. Iframes are similar to Angular & React, but require a different import step. Instead to use Window Actions (& other Zowe resources), we have to import the Iframe adapter. The Iframe adapter is located in `zlux-app-manager/bootstrap/web/iframe-adapter.js` so something like a relative path in my JS code will suffice,
+
+`<script type="text/javascript" src="../../../org.zowe.zlux.bootstrap/web/iframe-adapter.js"></script>`
+
+2. Then to use Window Actions would be as simple as `await windowActions.minimize();`
