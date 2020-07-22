@@ -1,7 +1,90 @@
-# Configuration File
 The Zowe's App Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
+The App Server & ZSS have a shared configuration format, where the parameters can be specified in multiple ways, providing flexibility of how to configure them.
+The App Server can take configuration values either by CLI argument, environment variable, or configuration file.
+ZSS can take values by environment variable or configuration file. In the future, CLI argument support may be added.
+Ultimately, the configuration values are treated as a JSON object, so the CLI and environment variable formats are ways to specify JSON as a key and value pair.
 
-For convenience, the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [lib/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/lib/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
+# CLI arguments
+CLI arguments take precedence over environment variable and configuration file.
+The format is `--key=value`
+The key maps to a JSON object attribute, so to set the value of a nested object, such as the https configuration, you need multiple period-separated values.
+For example:
+```
+"node": {
+    "https": {
+      "ipAddresses": ["0.0.0.0"],
+      "port": 8544,
+      //pfx (string), keys, certificates, certificateAuthorities, and certificateRevocationLists are all valid here.
+      "keys": ["../defaults/serverConfig/server.key"],
+      "certificates": ["../defaults/serverConfig/server.cert"]
+    }
+}
+```
+In CLI argument format, this is specified as
+```
+node.https.ipAddresses="0.0.0.0",
+node.https.port=8554
+node.https.keys="../defaults/serverConfig/server.key",
+node.https.certificates="../defaults/serverConfig/server.cert",
+```
+
+**The key name is case-sensitive.**
+
+**The types of the values are syntax-sensitive.**
+* Numbers are treated as numbers, not strings. 
+* false & true are treated as boolean.
+* commas are for arrays. An array of length 1 has a comma at the end
+* strings can have quotes, but otherwise everything that isnt an array, boolean, or number is a string
+* objects are never values. They are the keys.
+
+# Environment variables
+CLI arguments take precedence over the configuration file, but are overridden by the CLI arguments.
+The format is `ZWED_key=value`, where "ZWED_" is a prefix for any configuration object.
+The key maps to a JSON object attribute, so to set the value of a nested object, such as the https configuration, you need multiple values.
+For example:
+```
+"node": {
+    "https": {
+      "ipAddresses": ["0.0.0.0"],
+      "port": 8544,
+      //pfx (string), keys, certificates, certificateAuthorities, and certificateRevocationLists are all valid here.
+      "keys": ["../defaults/serverConfig/server.key"],
+      "certificates": ["../defaults/serverConfig/server.cert"]
+    }
+}
+```
+In Environment variable format, this is specified as
+```
+ZWED_node_https_ipAddresses="0.0.0.0",
+ZWED_node_https_port=8554
+ZWED_node_https_keys="../defaults/serverConfig/server.key",
+ZWED_node_https_certificates="../defaults/serverConfig/server.cert",
+```
+
+**The key names are syntax sensitive.**
+* They are case-sensitive
+* All ascii characters except " are allowed in the object attribute names.
+    * An encoding scheme is used for many symbols because environment variables can only have names with the characters A-Z, a-z, 0-9, `_`, `.`, and `-`
+    * The scheme is _x followed by 2 hex numbers will be converted to the corresponding ASCII character, such as _x41 mapping to `A`
+* _ is used as the object separator, so an escape sequence is used if `_` is actually needed for the key.
+    * Single leading and trailing _ are treated as literal `_`
+    * __ will be maps to literal `_`
+    * ___ maps to literal `-`
+    * ____ maps to literal `.`
+
+**The types of the values are syntax-sensitive.**
+* Numbers are treated as numbers, not strings. 
+* false & true are treated as boolean.
+* commas are for arrays. An array of length 1 has a comma at the end
+* strings can have quotes, but otherwise everything that isnt an array, boolean, or number is a string
+* objects are never values. They are the keys.
+
+## Friendly names for environment variables
+Some common configuration options have names that do not follow the above special syntax. These options get mapped to the special syntax when the server runs, so the same behavior can be configured in more than one way. Many of these values are listed here https://docs.zowe.org/stable/user-guide/configure-instance-directory.html#reviewing-the-instance-env-file but for the App Server, the code that maps these values is contained within https://github.com/zowe/zlux-app-server/blob/master/bin/convert-env.sh
+
+
+# Configuration File
+Although overridden by both environment variables and CLI arguments, for convenience the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [lib/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/lib/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
 
 An example JSON file can be found within the [zlux-app-server](https://github.com/zowe/zlux-app-server), at [defaults/server.json](https://github.com/zowe/zlux-app-server/blob/master/defaults/serverConfig/server.json).
 
