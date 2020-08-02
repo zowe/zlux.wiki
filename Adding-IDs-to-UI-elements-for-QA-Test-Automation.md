@@ -13,7 +13,7 @@ The format is as follows:
 
 _Note: ignore spaces after_ _
 
-For example, if I wanted to add an ID to the element that represents the icon in the Zowe Desktop (`zlux-app-manager`) widget tray to open my notifications, in my HTML template for that element I would add,
+For example, if I wanted to add an ID to the element that represents the icon in the Zowe Desktop (`zlux-app-manager`) widget tray to display my notifications, in my HTML template for that element I would add,
 
 `id="ZAP_DesktopHome_NotificationsIcon"`
 
