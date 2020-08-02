@@ -17,3 +17,4 @@ For example, if I wanted to add an ID to the element that represents the icon in
 
 `id="ZAP_DesktopHome_NotificationsIcon"`
 
+It is important to not duplicate ID's, otherwise tests may break. If similiar elements exist with no distinguishing quality other than their sheer quantity, append a number.
