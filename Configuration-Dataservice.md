@@ -15,6 +15,7 @@ The behavior of the Configuration Dataservice is dependent upon the Resource str
     1. [Administrative Access & Group](#administrative-access--group)
 1. [App API](#app-api)
 1. [Internal & Bootstrapping Use](#internal--bootstrapping-use)
+1. [Packaging defaults](#packaging-defaults)
 1. [Plugin Definition](#plugin-definition)
 1. [Aggregation Policies](#aggregation-policies)
 1. [Relevant Source Code](#relevant-source-code)
@@ -206,6 +207,13 @@ Within each _internal folder, the following folders may exist:
 The JSON contents within these directories will be provided as Objects to dataservices via the dataservice context Object.
 
 **NOTE** Internal mode is just for storing JSON, so the binary resource type does not apply here.
+
+# Packaging defaults
+The best way to provide default settings for a plugin is to include it as part of the plugin's package.  
+It's easy to distribute to users, requires no configuration steps, and is read-only from the server.  
+To package, all content must be stored within the `/config/storageDefaults` directory of your plugin.  
+Within, non-leaf resources are folders, and leaf resources are files, regardless of JSON or binary.  
+The `_internal` folder and content is also permitted.
 
 # Plugin Definition
 
