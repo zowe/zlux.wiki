@@ -32,7 +32,9 @@ The web directory is where the server will serve static content for an App that 
 This is done by putting content within the `/config/storageDefaults` folder, and more on that subject can be [found here](https://github.com/zowe/zlux/wiki/Configuration-Dataservice#packaging-defaults)
 
 ## App-to-App Communication
-App-to-App communication behaviors can be statically defined or dynamically created at runtime. Static definitions help as a form of documentation and to be able to depend upon them, so it is recommended that these be packaged with a plugin if you wish other's to be able to use App-to-App communication on your App. [This page describes the subject in more detail](https://github.com/zowe/zlux/wiki/App-to-App-Communication#saved-on-system) but in summary, App-to-App Actions and Recognizers can be stored within an App's `/config/actions` and `/config/recognizers` folders, respectively, where the filenames much match the identifiers of Apps.
+App-to-App communication behaviors can be statically defined or dynamically created at runtime. Static definitions help as a form of documentation and to be able to depend upon them, so it is recommended that these be packaged with a plugin if you wish other's to be able to use App-to-App communication on your App.  
+[This page describes the subject in more detail](https://github.com/zowe/zlux/wiki/App-to-App-Communication#saved-on-system).  
+In summary, App-to-App Actions and Recognizers can be stored within an App's `/config/actions` and `/config/recognizers` folders, respectively, where the filenames much match the identifiers of Apps.
 
 ## Documentation
 In order for Zowe servers to pick up documentation to present to UIs, they must be in a uniform place.
