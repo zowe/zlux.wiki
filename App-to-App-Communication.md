@@ -81,7 +81,10 @@ Actions can either be created dynamically at runtime, or saved and loaded by the
 Actions can be created by calling this Dispatcher method: `makeAction(id: string, defaultName: string, targetMode: ActionTargetMode, type: ActionType, targetPluginID: string, primaryArgument: any):Action`
 
 ### Saved on system
-Actions can be stored in JSON files to be loaded at login. The JSON structure is as follows:
+Actions can be stored in JSON files to be loaded at login.  
+These must be stored as a single file within the plugin package's `config/action` folder, and the filename must be identical to the plugin's identifier.  
+The JSON structure is as follows:
+
 ```
 {
   "actions": [
@@ -145,7 +148,10 @@ You can add a Recognizer to the App environment in one of two ways: loading from
 You can call the Dispatcher method, `addRecognizer(predicate:RecognitionClause, actionID:string):void`
 
 #### Saved on system
-Recognizers can be stored in JSON files to be loaded at login. The JSON structure is as follows:
+Recognizers can be stored in JSON files to be loaded at login.  
+You can have multiple recognizer files, one for each plugin they are intended for.  
+These must be stored within the plugin package's `config/recognizers` folder, and each file within must be identical some plugin's identifier.  
+The JSON structure is as follows:
 
 ```
 {
