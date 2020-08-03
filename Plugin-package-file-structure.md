@@ -10,7 +10,8 @@ A definition file will tell the server whether the App has server-side [Dataserv
 The attributes of this file and how it is found by the server are described in the [Plugin Definition article](https://github.com/zowe/ZLUX/wiki/ZLUX-Plugin-Definition-&-Structure).
 
 ## Dev & Source content
-Aside from demonstration or open source plugin, the following directories should not be seen on a deployed server, since the directories are not read by the server but are used to build content that is.
+Standardized structure of source code is not required for Zowe plugins, but can help you make use of Zowe development utilities, and aid with demonstration or documentation.  
+The following directories should not be seen on a deployed server, since the directories are not read by the server but are used to build content that is.
 
 ### nodeServer
 When an plugin has Dataservices of the type "router", these are interpreted by the App Server by attaching them as ExpressJS routers. It is strongly suggested that these be written in [Typescript](http://www.typescriptlang.org/), as it leads to more well-structured code than Javascript.  Use of Typescript results in build steps as the pre-transpilation Typescript content is not to be consumed by NodeJS. Therefore, within **nodeServer**, you should keep your server-side source code. At runtime, the server loads **router dataservices** from the [lib](#lib) directory.
