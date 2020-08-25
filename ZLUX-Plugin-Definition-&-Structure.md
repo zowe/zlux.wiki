@@ -71,6 +71,23 @@ The attributes can be broken down into categories:
   * **library**: Defines the Plugin as a library which serves static content at a known URL space
   * **nodeAuthentication**: Authentication & Authorization handlers for the App server
 
+_Optional:_
+* **pluginReqs**: Describes the environmental requirements that a plugin may have. 
+  * **components**: Houses the list of any component requirements for that plugin.  
+     * **id**: Defines the component requirement. This is a growing list of support:
+`org.zowe.core.zlux.zlux-core` (App server)
+`org.zowe.core.zss`
+`org.zowe.core.apiml`
+        * **version**: Set of version numbers. Comparison operators are accepted i.e.`>=4.13.0` as well as `!` to signify non-compatibility.
+        * **os**: Describes the set of supported OS' that component should run on.
+        * **cpu**: Describes the CPU architecture that component should run on.
+        * **endpoints**: Describes any endpoints that are, or aren't, required from this component.
+        * **configuration**: Optional attribute that describes the general configuration of this component. i.e. API ML may have `sso`
+     * **capabilities**: Refers to the declared capabilities of this plugin.
+        * **id**: Defines the capability. i.e.`org.zowe.appfw.datasetContents`
+           * **endpoints**: Defines any endpoints that are added by the capability.
+           * **_other_**: Defines any other types of optional attributes. Plugins who need this capability are responsible for knowing these attributes.
+
 ## Application Attributes
 When a Plugin is of `"pluginType": "application"`, the following other attributes are valid:
 * **webContent**: An object which defines a few attributes about the content shown in a web UI
@@ -108,6 +125,8 @@ The initial Plugin Definition Schema is version 1.0.0, since then, the following
     * Added `os` as an object and `os.platform`, and `os.type` as arrays of strings to be able to know if a Plugin should be loaded dependent upon the host OS.
 * 1.1.0
     * Added "binary" as a property of configuration dataservice resources.
+* 1.15.0
+    * Added "pluginReqs" as an optional section to state plugin environmental & other requirements.
 
 ## Application Dataservices
 See [Dataservices](https://github.com/zowe/zlux/wiki/ZLUX-Dataservices)
