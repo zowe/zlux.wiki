@@ -76,14 +76,13 @@ _Optional:_
   * **components**: Houses the list of any component requirements for that plugin.  
      * **id**: Defines the component requirement. This is a growing list of support:
 `org.zowe.core.zlux.zlux-core` (App server)
-`org.zowe.core.zss`
-`org.zowe.core.apiml`
-        * **version**: Set of version numbers. Comparison operators are accepted i.e.`>=4.13.0` as well as `!` to signify non-compatibility.
+`org.zowe.core.zss` (Agent)
+        * **version**: (TODO) Set of version numbers. Comparison operators are accepted i.e.`>=4.13.0` as well as `!` to signify non-compatibility.
         * **os**: Describes the set of supported OS' that component should run on.
         * **cpu**: Describes the CPU architecture that component should run on.
         * **endpoints**: Describes any endpoints that are, or aren't, required from this component.
-        * **configuration**: Optional attribute that describes the general configuration of this component. i.e. API ML may have `sso`
-     * **capabilities**: Refers to the declared capabilities of this plugin.
+        * **configuration**: (TODO) Optional attribute that describes the general configuration of this component. i.e. API ML may have `sso`
+     * **capabilities**: (TODO) Refers to the declared capabilities of this plugin.
         * **id**: Defines the capability. i.e.`org.zowe.appfw.datasetContents`
            * **endpoints**: Defines any endpoints that are added by the capability.
            * **_other_**: Defines any other types of optional attributes. Plugins who need this capability are responsible for knowing these attributes.
