@@ -82,10 +82,6 @@ _Optional:_
         * **cpu**: Describes the CPU architecture that component should run on.
         * **endpoints**: Describes any endpoints that are, or aren't, required from this component.
         * **configuration**: (TODO) Optional attribute that describes the general configuration of this component. i.e. API ML may have `sso`
-     * **capabilities**: (TODO) Refers to the declared capabilities of this plugin.
-        * **id**: Defines the capability. i.e.`org.zowe.appfw.datasetContents`
-           * **endpoints**: Defines any endpoints that are added by the capability.
-           * **_other_**: Defines any other types of optional attributes. Plugins who need this capability are responsible for knowing these attributes.
 
 ## Application Attributes
 When a Plugin is of `"pluginType": "application"`, the following other attributes are valid:
