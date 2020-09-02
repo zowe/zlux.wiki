@@ -72,11 +72,11 @@ The attributes can be broken down into categories:
   * **nodeAuthentication**: Authentication & Authorization handlers for the App server
 
 _Optional:_
-* **pluginReqs**: Describes the environmental requirements that a plugin may have. 
+* **requirements**: Describes the environmental requirements that a plugin may have. 
   * **components**: Houses the list of any component requirements for that plugin.  
      * **id**: Defines the component requirement. This is a growing list of support:
-`org.zowe.core.zlux.zlux-core` (App server)
-`org.zowe.core.zss` (Agent)
+`app-server`
+`zss` (Agent)
         * **version**: (TODO) Set of version numbers. Comparison operators are accepted i.e.`>=4.13.0` as well as `!` to signify non-compatibility.
         * **os**: Describes the set of supported OS' that component should run on.
         * **cpu**: Describes the CPU architecture that component should run on.
