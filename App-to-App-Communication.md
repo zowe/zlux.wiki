@@ -82,7 +82,7 @@ Actions can be created by calling this Dispatcher method: `makeAction(id: string
 
 ### Saved on system
 Actions can be stored in JSON files to be loaded at login.  
-These must be stored as a single file within the plugin package's `config/action` folder, and the filename must be identical to the plugin's identifier.  
+These must be stored as a single file within the plugin package's `config/actions` folder, and the filename must be identical to the plugin's identifier.  
 The JSON structure is as follows:
 
 ```
