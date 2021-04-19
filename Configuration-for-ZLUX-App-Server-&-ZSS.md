@@ -51,6 +51,10 @@ For example:
       "keys": ["../defaults/serverConfig/server.key"],
       "certificates": ["../defaults/serverConfig/server.cert"]
     }
+},
+"logLevels": {
+  "_zsf.auth":1,
+  "org.zowe.terminal.tn3270.*": 5
 }
 ```
 In Environment variable format, this is specified as
@@ -59,6 +63,8 @@ ZWED_node_https_ipAddresses="0.0.0.0",
 ZWED_node_https_port=8554
 ZWED_node_https_keys="../defaults/serverConfig/server.key",
 ZWED_node_https_certificates="../defaults/serverConfig/server.cert",
+ZWED_logLevels__x5fzsf____auth:"1",
+ZWED_logLevels_org____zowe____terminal____tn3270_x2e_x2a:"5"
 ```
 
 **The key names are syntax sensitive.**
