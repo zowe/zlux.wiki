@@ -25,7 +25,11 @@ The following attributes are valid for each dataservice in the dataServices arra
   - **router**: Router dataservices are those which will run under the App server, and utilize ExpressJS Routers for attaching actions to URLs & Methods.
   - **service**: Service dataservices are those which will run under ZSS, and utilize the API of ZSS dataservices for attaching actions to URLs & Methods. TODO: Wiki page covering the ZSS API
   - **import**: Used to import a dataservice present in another plugin into the namespace of this plugin, for easy retrieval in your web code via the [URI Broker](https://github.com/zowe/zlux/wiki/URI-Broker).
-  - **external**: Used to set up an endpoint in your plugin's namespace as a proxy for an endpoint on another server.
+  - **external**: Used to set up an endpoint in your plugin's namespace as a proxy for an endpoint on another server. External services have the following values to state how to proxy.
+      - **host**: The host of the destination server
+      - **port**: The port of the destination server
+      - **urlPrefix**: Each proxied request will have this string prepended to the URL
+      - **isHttps**: Whether or not to proxy to an HTTP or HTTPS host
 - **name**: The name of the service which must be unique per pluginDefinition.json file. This name is used to refer to the dataservice during logging, but also is used in construction of the URL space that the dataservice will occupy. **name** is not used for **import** dataservices, see **localName**.
 - **version**: A semver version string. More than one version of the same service can be present within a plugin, but versions must be declared to track dependencies.
 - **initializerLookupMethod**: This should be "external" unless otherwise instructed.
