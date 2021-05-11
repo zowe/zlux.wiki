@@ -265,4 +265,4 @@ Example code
 
   [zlux-app-manager](https://github.com/zowe/zlux-app-manager/tree/master/bootstrap/src/uri/mvd-uri.ts)
 
-  [VT Terminal App](https://github.com/zowe/vt-ng2/tree/master/src/app/app.component.ts)
+  [VT Terminal App](https://github.com/zowe/vt-ng2/blob/staging/webClient/src/app/app.component.ts)
