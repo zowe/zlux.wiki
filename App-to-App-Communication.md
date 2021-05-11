@@ -4,6 +4,7 @@ zLUX Apps can opt-in to various App Framework abilities, such as to have a Logge
 1. [Actions](#actions)
 1. [Recognizers](#recognizers)
 1. [Dispatcher](#dispatcher)
+1. [URI Parameters](#uri-parameters)
 
 ## Reason for App-to-App Communication
 
@@ -212,3 +213,39 @@ The Registry is a core component of the App framework, accessible via the [Globa
 ## Pulling it all together in an example
 The standard way to make use of App-to-App communication is by having Actions and Recognizers that are saved on the system. These get loaded at login, and then later either via a form of automation or by a user action, Recognizers can be polled to determine if there is an Action that can be executed. All of this is handled by the Dispatcher, but the description of the behavior lies in the Action and Recognizer used. In the Action and Recognizer sections above, you will see two JSON definitions: One is a recognizer of when the Terminal App is in a state, and another is an Action that will tell the MVS Explorer to load a PDS member for editing. Putting the two together, a practical application is that you can launch the MVS Explorer to edit a PDS member that you have selected within the Terminal App.
 
+## URI Parameters
+
+When working with apps in the Desktop, it may be useful to specify app2app data such that an app contains useful context upon launching. This context may include pre-filled data, i.e. an Editor app to launch with an opened file, or application view context, i.e. an app that should launch in standalone mode and include a login page in order to access. 
+
+Controls whether we launch an application in standalone mode.
+```
+pluginId="your.zowe.plugin.identifier"
+```
+
+(Optional) While in standalone mode, controls whether to use the Zowe (MVD) window manager or the deprecated simple window manager. Default is MVD.
+```
+windowManager="MVD" //MVD || old
+```
+
+(Optional) While in standalone mode, controls whether to show Zowe's login page if credentials are not retrieved from a previous Desktop session, or if to disable it and load the application anyway (ideal solution for apps with their own login experiences). Default is true.
+```
+showLogin=true
+```
+
+(Optional) To load app2app data, for the application to load as context on launch.
+
+(non-standalone mode)
+```
+app2app=xxx.xxx.xxx:type:mode:formatter:{contextdata ...}
+```
+(standalone mode)
+```
+pluginId=xxx.xxx.xxx:formatter:{"xxx":"xxx" ...}
+```
+
+Here are some examples of app2app using URI parameters:
+```
+https://localhost:8544/ZLUX/plugins/org.zowe.zlux.bootstrap/web/?pluginId=org.zowe.terminal.tn3270&showLogin=true
+
+https://localhost:8544/ZLUX/plugins/org.zowe.zlux.bootstrap/web/?pluginId=org.zowe.editor:data:{"type":"openFile","name":"/u/yourhome/notes.txt"}
+```
