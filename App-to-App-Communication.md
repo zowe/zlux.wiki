@@ -248,4 +248,6 @@ Here are some examples of app2app using URI parameters:
 https://localhost:8544/ZLUX/plugins/org.zowe.zlux.bootstrap/web/?pluginId=org.zowe.terminal.tn3270&showLogin=true
 
 https://localhost:8544/ZLUX/plugins/org.zowe.zlux.bootstrap/web/?pluginId=org.zowe.editor:data:{"type":"openFile","name":"/u/yourhome/notes.txt"}
+
+https://localhost:8544/ZLUX/plugins/org.zowe.zlux.bootstrap/web/?app2app=org.zowe.editor:launch:create:data:{"type":"openFile","name":"/u/yourhome/notes.txt"}
 ```
