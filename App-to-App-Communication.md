@@ -215,7 +215,7 @@ The standard way to make use of App-to-App communication is by having Actions an
 
 ## URI Parameters
 
-When working with apps in the Desktop, it may be useful to specify app2app data such that an app contains useful context upon launching. This context may include pre-filled data, i.e. an Editor app to launch with an opened file, or application view context, i.e. an app that should launch in standalone mode and include a login page in order to access. 
+When working with apps in the Desktop, it may be useful to specify app2app data so that an app contains useful context upon launching. This context may include pre-filled data, i.e. an Editor app set to launch with an opened file, or application view context, i.e. an app that should launch in standalone mode and will include a login page in order to access authentication (as opposed to leaving the login UX to the client). 
 
 Controls whether we launch an application in standalone mode.
 ```
