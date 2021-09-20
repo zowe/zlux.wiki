@@ -14,7 +14,7 @@ If you are administrating Apps, check out:
 
 If you are developing Plugins (such as Apps) or working with Apps, check out:
 * [Plugin Definition](https://github.com/zowe/zlux/wiki/Zlux-Plugin-Definition-&-Structure)
-* [Plugin Filesystem Layout](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure)
+* [Plugin Filesystem Layout](https://github.com/zowe/zlux/wiki/Plugin-package-file-structure)
 * [App Dataservice Framework](https://github.com/zowe/zlux/wiki/ZLUX-Dataservices)
 * [App web content Framework](https://github.com/zowe/zlux/wiki/Virtual-Desktop-&-Window-Management)
 * [Storing & Retrieving Settings](https://github.com/zowe/zlux/wiki/Configuration-Dataservice)
