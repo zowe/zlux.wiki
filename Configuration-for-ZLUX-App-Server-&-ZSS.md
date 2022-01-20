@@ -219,3 +219,20 @@ To configure the agent for HTTP, define an attribute *http* within the top-level
 When running the App Server, simply specify a few flags to declare which ZSS instance the App Server will proxy ZSS requests to:
 - *-h*: Declares the host where ZSS can be found. Use as "-h \<hostname\>" 
 - *-P*: Declares the port at which ZSS is listening. Use as "-P \<port\>"
+
+
+## Desktop Timeout configuration
+It is possible to configure custom App server session timeout values at the user and group level. This can be done via a `timeouts.json` file in $INSTANCE_DIR/workspace/app-server/serverConfig/timeouts.json.
+```
+{
+ "users": {
+    "xxxx": 400,
+    "xxxx2": -1
+  },
+  "groups": {
+    "group1": 200,
+  }
+}
+```
+
+The values specified for users and groups set the timeout period in seconds. In the example above, the timeout period for user `xxxx` would be 400 seconds. To set an unlimited (non-expiring) session, specify a value of -1. In the example, user `xxxx2` will have a non-expiring session.
