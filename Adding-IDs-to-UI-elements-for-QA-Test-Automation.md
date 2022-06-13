@@ -11,7 +11,7 @@ The format is as follows:
 
 `{app-name}_ {component-name}_ {optional-element-name}_ {optional-number}`
 
-_Note: ignore spaces after_ _
+_Note: ignore spaces after_ _ - Git markdown issue
 
 For example, if I wanted to add an ID to the element that represents the icon in the Zowe Desktop (`zlux-app-manager`) widget tray to display my notifications, in my HTML template for that element I would add,
 
