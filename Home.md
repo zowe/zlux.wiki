@@ -1,4 +1,4 @@
-This Wiki describes the App & App server components of Zowe. It covers configuration parameters, filesystem layout, and framework objects for developers.
+This Wiki describes the App Framework (Zowe Desktop, Desktop apps, App server etc.) components of Zowe. It covers configuration parameters, filesystem layout, and framework objects for developers.
 Different subjects may appeal to different audiences.
 
 **Note: This is a wiki that various people can edit. To see the official Zowe documentation for a particular release instead, please visit zowe.org**
