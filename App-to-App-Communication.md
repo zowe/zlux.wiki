@@ -1,1 +1,1 @@
-This page has moved to https://github.com/zowe/docs-site/blob/zlux/wiki-staging/docs/extend/extend-desktop/mvd-apptoappcommunication.md
+This page has moved to https://docs.zowe.org/stable/extend/extend-desktop/mvd-plugindefandstruct/#app-to-app-communication
