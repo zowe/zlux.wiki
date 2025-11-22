@@ -1,1 +1,1 @@
-This page has moved to https://github.com/zowe/docs-site/blob/zlux/wiki-staging/docs/extend/extend-desktop/mvd-auth-plugins.md
+This page has moved to https://docs.zowe.org/stable/extend/extend-desktop/mvd-auth-plugins/
