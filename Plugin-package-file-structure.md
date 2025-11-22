@@ -1,1 +1,0 @@
-Moved to: https://docs.zowe.org/stable/extend/extend-desktop/mvd-plugindefandstruct/
