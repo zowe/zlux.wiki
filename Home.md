@@ -4,11 +4,11 @@ Different subjects may appeal to different audiences.
 **Note: This is a wiki that various people can edit. To see the official Zowe documentation for a particular release instead, please visit zowe.org**
 
 If you are a user of Zowe, check out:
-* [Building Plugins](https://github.com/zowe/zlux/wiki/Building-Plugins)
-* [Installing/Adding Plugins](https://github.com/zowe/zlux/wiki/Installing-Plugins)
+* [Building Plugins](https://github.com/zowe/zlux/wiki/Plugins-Building-Locally)
+* [Installing/Adding Plugins](https://github.com/zowe/zlux/wiki/Plugin-Installing)
 
 If you are administrating Apps, check out:
-* [Server Configuration](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS)
+* [Server Configuration](https://docs.zowe.org/stable/extend/extend-desktop/mvd-server-config)
 * [User Settings & Defaults](https://github.com/zowe/zlux/wiki/Configuration-Dataservice)
 * [Logging](https://github.com/zowe/zlux/wiki/Logging)
 
