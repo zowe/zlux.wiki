@@ -13,6 +13,6 @@ If you are administrating Apps, check out:
 * [Logging](https://github.com/zowe/zlux/wiki/Logging)
 
 If you are developing Plugins (such as Apps) or working with Apps, check out:
-The "Plugins" subpages, along with [App Server & Plugins OpenAPI documentation for dataservices](https://github.com/zowe/zlux/wiki/App-Server-&-Plugins-OpenAPI-documentation-for-dataservices)
+* All "Plugins" subpages, along with [App Server & Plugins OpenAPI documentation for dataservices](https://github.com/zowe/zlux/wiki/App-Server-&-Plugins-OpenAPI-documentation-for-dataservices)
 
 For any remaining questions, please search the complete list of pages to your right-hand side. 
